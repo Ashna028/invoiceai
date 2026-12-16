@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceAI — Smart invoicing for small businesses</title>
+<style>
+:root{--ink:#17203a;--muted:#68708a;--paper:#f6f4ef;--card:#ffffff;--violet:#6c4cf1;--violet2:#9b6bff;--mint:#12b981;--amber:#f59e0b;--red:#ef4444;--line:#e8e4da;--shadow:0 18px 45px rgba(23,32,58,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit}.wrap{max-width:1220px;margin:0 auto;padding:0 22px 70px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(246,244,239,.86);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1220px;margin:0 auto;padding:16px 22px}
+.logo{display:flex;gap:12px;align-items:center;font-weight:900;font-size:22px;letter-spacing:-.5px}
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet2));box-shadow:0 10px 24px rgba(108,76,241,.35);font-size:20px}
+.logo span{color:var(--violet)}.navlinks{display:flex;gap:10px;align-items:center}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:11px 18px;font-weight:750;font-size:14px;background:var(--ink);color:#fff;transition:.2s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,var(--violet),var(--violet2));box-shadow:0 10px 24px rgba(108,76,241,.30)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:7px 13px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:52px 0 30px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ece7ff;color:var(--violet);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-2px;margin:18px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),#e15a97);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;line-height:1.65;color:var(--muted);max-width:560px}
+.heroCard{background:linear-gradient(150deg,#1b2450,#3b2a8f 58%,#6c4cf1);color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.heroCard:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);right:-90px;top:-90px}
+.heroCard small{opacity:.75;letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:11px}
+.heroCard .big{font-size:46px;font-weight:900;letter-spacing:-1.5px;margin:8px 0 4px}
+.heroCard p{opacity:.85;line-height:1.55;margin:6px 0 18px}
+.miniRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.mini{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px}
+.mini b{display:block;font-size:20px}.mini span{font-size:12px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(23,32,58,.05)}
+.stat small{color:var(--muted);font-weight:750;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.stat b{display:block;font-size:30px;letter-spacing:-1px;margin:7px 0 3px}.stat p{margin:0;color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.panels{display:grid;grid-template-columns:1.55fr .95fr;gap:16px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(23,32,58,.05)}
+.panel h2{margin:0 0 4px;font-size:20px;letter-spacing:-.4px}.panel .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.bars{display:flex;align-items:flex-end;gap:18px;height:190px;padding-top:16px;border-bottom:2px solid var(--line)}
+.barCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end}
+.bar{width:min(64px,80%);border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--violet2),var(--violet));min-height:8px;transition:height .6s}
+.barCol span{font-size:12px;color:var(--muted);font-weight:700}.barCol b{font-size:13px}
+.catRow{margin:14px 0}.catRow .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.track{height:9px;background:#efece4;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#38d6a4)}
+.riskItem{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.riskItem:last-child{border:0}.riskItem b{font-size:15px}.riskItem p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.pill{font-size:11px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap;height:fit-content}
+.pill.paid{background:#dcf7ec;color:#067a55}.pill.sent{background:#e7e2ff;color:var(--violet)}.pill.overdue{background:#ffe1e1;color:#c81e1e}.pill.draft{background:#f0ead9;color:#8a6d1d}
+.pill.high{background:#ffe1e1;color:#c81e1e}.pill.medium{background:#fff0d2;color:#9a6200}.pill.low{background:#dcf7ec;color:#067a55}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:750;cursor:pointer;font-size:13px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #cfc2ff;border-color:var(--violet)}
+.search{max-width:280px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:15px 10px;border-bottom:1px solid #f0ede4;vertical-align:middle}tr:last-child td{border:0}
+.client b{display:block}.client span{color:var(--muted);font-size:12px}.amount{font-weight:850}
+.riskCell{min-width:118px}.riskTrack{height:7px;background:#efece4;border-radius:99px;margin-top:6px;overflow:hidden}.riskFill{height:100%}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.formGrid{display:grid;gap:11px}.formGrid label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.msg{font-size:13px;font-weight:700;min-height:18px}.msg.ok{color:#067a55}.msg.err{color:#c81e1e}
+.loginWrap{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:36px 22px}
+.loginCard{width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
+.loginArt{background:linear-gradient(155deg,#1b2450,#4a32b8 60%,#8b5cf6);color:#fff;padding:44px}
+.loginArt h1{font-size:42px}.loginArt p{opacity:.88;line-height:1.65}.loginArt ul{line-height:2;padding-left:18px;opacity:.95}
+.loginForm{padding:44px}.loginForm h2{font-size:28px;margin:0 0 6px;letter-spacing:-.6px}.loginForm p{color:var(--muted);line-height:1.55}
+.demoBox{background:#f4f1ff;border:1px dashed #c9bcff;border-radius:15px;padding:14px;font-size:13px;line-height:1.7;margin:16px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:28px 0 0}
+.hidden{display:none!important}
+@media(max-width:900px){.hero,.panels,.loginCard{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.forms{grid-template-columns:1fr}.tableWrap{overflow-x:auto}table{min-width:760px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.navlinks .ghost{display:none}h1{letter-spacing:-1.2px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo"><div class="mark">◈</div>Invoice<span>AI</span></div>
+  <div class="navlinks">
+    {% if user %}<a class="btn ghost" href="/export/invoices.csv">Export CSV</a><a class="btn" href="/logout">Log out</a>
+    {% else %}<a class="btn primary" href="#login">Open demo</a>{% endif %}
+  </div>
+</div></header>
+
+{% if not user %}
+<main class="loginWrap" id="login"><section class="loginCard">
+  <div class="loginArt">
+    <div class="eyebrow">Smart money workspace</div>
+    <h1>Get paid faster. <em>Stress less.</em></h1>
+    <p>InvoiceAI helps freelancers plus small businesses track every invoice, watch expenses plus spot late-payment risk before it hurts cash flow.</p>
+    <ul><li>Live collected plus outstanding totals</li><li>Payment-risk score on every invoice</li><li>30-day cash-flow forecast</li><li>Clients, expenses plus CSV export</li></ul>
+  </div>
+  <div class="loginForm">
+    <h2>Welcome back</h2><p>Sign in to open your money dashboard.</p>
+    <div class="demoBox"><b>Demo account</b><br>Email: demo@invoiceai.app<br>Password: demo1234</div>
+    <form id="loginForm" class="formGrid">
+      <label>Email<input id="email" type="email" value="demo@invoiceai.app" required></label>
+      <label>Password<input id="password" type="password" value="demo1234" required></label>
+      <button class="btn primary" type="submit">Open dashboard →</button>
+      <div class="msg err" id="loginMsg"></div>
+    </form>
+  </div>
+</section></main>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:email.value,password:password.value})});
+  if(r.ok){location.href='/';}else{loginMsg.textContent='Wrong email or password. Please try again.';}
+});
+</script>
+
+{% else %}
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">● Live money dashboard</div>
+      <h1>Every invoice.<br>Every expense.<br><em>One clear view.</em></h1>
+      <p class="lede">Hello {{ user }}. Track what clients owe you, see which payments look risky plus know how much cash should land in the next 30 days.</p>
+      <a class="btn primary" href="#newInvoice">+ Create invoice</a>
+      <a class="btn ghost" href="#invoices">View invoices</a>
+    </div>
+    <div class="heroCard">
+      <small>Expected in next 30 days</small>
+      <div class="big" id="forecast">$0</div>
+      <p>Forecast weighted by each invoice payment-risk score, so risky money counts for less.</p>
+      <div class="miniRow">
+        <div class="mini"><b id="collectionRate">—</b><span>Collection rate</span></div>
+        <div class="mini"><b id="clientCount">—</b><span>Active clients</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="stat"><small><span class="dot" style="background:var(--mint)"></span>Collected</small><b id="collected">$0</b><p id="paidCount">Paid invoices</p></div>
+    <div class="stat"><small><span class="dot" style="background:var(--violet)"></span>Outstanding</small><b id="outstanding">$0</b><p>Waiting from clients</p></div>
+    <div class="stat"><small><span class="dot" style="background:var(--red)"></span>Overdue</small><b id="overdueTotal">$0</b><p id="overdueCount">Needs a follow-up</p></div>
+    <div class="stat"><small><span class="dot" style="background:var(--amber)"></span>Net position</small><b id="net">$0</b><p id="expensesTotal">Collected minus expenses</p></div>
+  </section>
+
+  <section class="panels">
+    <div class="panel"><h2>Revenue collected</h2><p class="sub">Paid invoice totals grouped by month.</p><div class="bars" id="revenueBars"></div></div>
+    <div class="panel"><h2>Watch these payments</h2><p class="sub">Highest late-payment risk right now. Follow up early.</p><div id="topRisk"></div></div>
+  </section>
+
+  <section class="panel" id="invoices">
+    <div class="toolbar">
+      <div><h2>Invoices</h2><p class="sub" style="margin:0">Search, filter plus mark invoices paid in one click.</p></div>
+      <input class="search" id="search" placeholder="Search client, service, number…">
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">All</button><button class="chip" data-f="paid">Paid</button>
+      <button class="chip" data-f="sent">Sent</button><button class="chip" data-f="overdue">Overdue</button>
+      <button class="chip" data-f="draft">Draft</button>
+    </div>
+    <div class="tableWrap"><table>
+      <thead><tr><th>Invoice</th><th>Client</th><th>Service</th><th>Due</th><th>Status</th><th>Payment risk</th><th>Amount</th><th></th></tr></thead>
+      <tbody id="invoiceRows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="forms">
+    <div class="panel" id="newInvoice"><h2>New invoice</h2><p class="sub">Totals plus tax calculate automatically.</p>
+      <form class="formGrid" id="invoiceForm">
+        <label>Client<select id="invClient"></select></label>
+        <label>Service<input id="invService" placeholder="e.g. Website redesign" required></label>
+        <label>Amount (USD)<input id="invAmount" type="number" min="1" step="0.01" placeholder="1200" required></label>
+        <label>Tax %<input id="invTax" type="number" min="0" step="0.1" value="0"></label>
+        <label>Due date<input id="invDue" type="date" required></label>
+        <button class="btn primary">Create invoice</button><div class="msg" id="invMsg"></div>
+      </form></div>
+    <div class="panel"><h2>Add expense</h2><p class="sub">Keep spending visible beside income.</p>
+      <form class="formGrid" id="expenseForm">
+        <label>Title<input id="expTitle" placeholder="e.g. Cloud hosting" required></label>
+        <label>Category<select id="expCategory"><option>Software</option><option>Hosting</option><option>Marketing</option><option>Contractors</option><option>Utilities</option><option>Operations</option></select></label>
+        <label>Amount (USD)<input id="expAmount" type="number" min="0.01" step="0.01" placeholder="49" required></label>
+        <button class="btn">Add expense</button><div class="msg" id="expMsg"></div>
+      </form>
+      <h2 style="margin-top:24px">Spending by category</h2><div id="expenseCats"></div></div>
+    <div class="panel"><h2>Add client</h2><p class="sub">New clients appear in the invoice form instantly.</p>
+      <form class="formGrid" id="clientForm">
+        <label>Name<input id="cliName" placeholder="Client name" required></label>
+        <label>Company<input id="cliCompany" placeholder="Company"></label>
+        <label>Email<input id="cliEmail" type="email" placeholder="client@company.com"></label>
+        <button class="btn ghost">Add client</button><div class="msg" id="cliMsg"></div>
+      </form>
+      <h2 style="margin-top:24px">Recent expenses</h2><div id="recentExpenses"></div></div>
+  </section>
+  <footer>InvoiceAI · Built with Flask plus SQLite · REST API at /api/summary</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Number(n).toLocaleString(undefined,{maximumFractionDigits:0});
+let DATA=null, FILTER='all';
+async function load(){
+  const r=await fetch('/api/summary'); if(!r.ok){location.href='/login';return;}
+  DATA=await r.json(); render();
+}
+function render(){
+  $('forecast').textContent=fmt(DATA.forecast_30d);
+  $('collectionRate').textContent=DATA.collection_rate+'%';
+  $('clientCount').textContent=DATA.client_count;
+  $('collected').textContent=fmt(DATA.collected);
+  $('paidCount').textContent=DATA.paid_count+' of '+DATA.invoice_count+' invoices paid';
+  $('outstanding').textContent=fmt(DATA.outstanding);
+  $('overdueTotal').textContent=fmt(DATA.overdue_total);
+  $('overdueCount').textContent=DATA.overdue_count+' invoice(s) need a follow-up';
+  $('net').textContent=fmt(DATA.net);
+  $('expensesTotal').textContent=fmt(DATA.expenses_total)+' spent so far';
+  const max=Math.max(...DATA.revenue_by_month.map(x=>x.total),1);
+  $('revenueBars').innerHTML=DATA.revenue_by_month.map(x=>
+    `<div class="barCol"><b>${fmt(x.total)}</b><div class="bar" style="height:${Math.max(6,x.total/max*100)}%"></div><span>${x.month}</span></div>`).join('')||'<p>No paid invoices yet.</p>';
+  $('topRisk').innerHTML=DATA.top_risk.map(i=>
+    `<div class="riskItem"><div><b>${i.number} · ${fmt(i.total)}</b><p>${i.client_name} (${i.client_company}) — ${i.days_to_due<0?Math.abs(i.days_to_due)+' days overdue':'due in '+i.days_to_due+' days'}</p></div><span class="pill ${i.risk_band.toLowerCase()}">${i.risk}% ${i.risk_band}</span></div>`).join('')||'<p>Nothing at risk. Nice work.</p>';
+  const cmax=Math.max(...DATA.expenses_by_category.map(x=>x.total),1);
+  $('expenseCats').innerHTML=DATA.expenses_by_category.map(x=>
+    `<div class="catRow"><div class="top"><span>${x.category}</span><b>${fmt(x.total)}</b></div><div class="track"><div class="fill" style="width:${x.total/cmax*100}%"></div></div></div>`).join('');
+  $('recentExpenses').innerHTML=DATA.expenses.slice(0,5).map(e=>
+    `<div class="riskItem"><div><b>${e.title}</b><p>${e.category} · ${e.expense_date}</p></div><b>${fmt(e.amount)}</b></div>`).join('');
+  $('invClient').innerHTML=DATA.clients.map(c=>`<option value="${c.id}">${c.name} — ${c.company}</option>`).join('');
+  renderRows();
+}
+function renderRows(){
+  const q=$('search').value.toLowerCase();
+  const rows=DATA.invoices.filter(i=>(FILTER==='all'||i.effective_status===FILTER)&&
+    (i.number+' '+i.client_name+' '+i.client_company+' '+i.service).toLowerCase().includes(q));
+  $('invoiceRows').innerHTML=rows.map(i=>{
+    const color=i.risk>=65?'var(--red)':i.risk>=35?'var(--amber)':'var(--mint)';
+    return `<tr><td><b>${i.number}</b></td>
+    <td class="client"><b>${i.client_name}</b><span>${i.client_company}</span></td>
+    <td>${i.service}</td><td>${i.due_date}</td>
+    <td><span class="pill ${i.effective_status}">${i.effective_status}</span></td>
+    <td class="riskCell"><b>${i.risk}%</b> <span style="color:var(--muted)">${i.risk_band}</span><div class="riskTrack"><div class="riskFill" style="width:${i.risk}%;background:${color}"></div></div></td>
+    <td class="amount">${fmt(i.total)}</td>
+    <td>${i.effective_status!=='paid'?`<button class="btn small primary" onclick="markPaid(${i.id})">Mark paid</button>`:''}</td></tr>`;
+  }).join('')||'<tr><td colspan="8">No invoices match this view.</td></tr>';
+}
+async function markPaid(id){await fetch('/api/invoices/'+id+'/pay',{method:'POST'});load();}
+$('search').addEventListener('input',renderRows);
+$('filters').addEventListener('click',e=>{if(e.target.dataset.f){FILTER=e.target.dataset.f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===e.target));renderRows();}});
+async function post(url,body,msg,okText){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  msg.textContent=r.ok?okText+(d.number?' '+d.number:''):(d.error||'Something went wrong');
+  msg.className='msg '+(r.ok?'ok':'err'); if(r.ok)load();
+}
+$('invoiceForm').addEventListener('submit',e=>{e.preventDefault();
+  post('/api/invoices',{client_id:+$('invClient').value,service:$('invService').value,
+    amount:+$('invAmount').value,tax_rate:+$('invTax').value,due_date:$('invDue').value,status:'sent'},
+    $('invMsg'),'Invoice created:');});
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();
+  post('/api/expenses',{title:$('expTitle').value,category:$('expCategory').value,amount:+$('expAmount').value},
+    $('expMsg'),'Expense added.');});
+$('clientForm').addEventListener('submit',e=>{e.preventDefault();
+  post('/api/clients',{name:$('cliName').value,company:$('cliCompany').value,email:$('cliEmail').value},
+    $('cliMsg'),'Client added.');});
+const d=new Date(Date.now()+14*864e5);$('invDue').value=d.toISOString().slice(0,10);
+load();
+</script>
+{% endif %}
+</body>
+</html>
