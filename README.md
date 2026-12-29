@@ -19,7 +19,7 @@ Many small businesses still track invoices in spreadsheets or chat threads. Due 
 - **REST API** for summary data, invoices, expenses plus clients
 - **CSV export** of the full invoice list
 - **Seeded demo data** with 6 clients, 14 invoices plus 8 expenses so the dashboard feels alive on first login
-- **Responsive design** that works on phones, tablets plus desktops
+- **Aesthetic responsive design** with a light emerald plus gold money theme, a ledger-style forecast panel with a collection ring, icon stat cards, client avatar initials plus a dark mode toggle that works on phones, tablets plus desktops
 
 ## How the risk score works
 
